@@ -1,0 +1,244 @@
+/* ============================================================
+   Metrotact 公開ページの共通 CSS（正本＝tools/webgen/site.css → `npx tsx tools/web-gen.ts` が website/assets/site.css へ写す・【WEB1】）
+   ミント調（WEB1 裁定）: 地＝上 #EFFDF5 → 下 #C6F1E8・カード＝白＋下のレッジ #A9DCD5・見出し #0E353B・本文 #0F5E6C・アクセント #1BCCCF・注記 #6F818A。
+   スマホ幅を先に・外部の書体は読まない（端末の和文書体）・JS なし。アクセントは文字の色に使わない（白の上で薄い）＝下線・印だけ。
+   ============================================================ */
+:root {
+  --ground-top: #EFFDF5;
+  --ground-bottom: #C6F1E8;
+  --card: #FFFFFF;
+  --ledge: #A9DCD5;
+  --heading: #0E353B;
+  --text: #0F5E6C;
+  --accent: #1BCCCF;
+  --note: #6F818A;
+  --rule: rgba(169, 220, 213, 0.6);
+  --font: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", YuGothic, Meiryo, sans-serif;
+  color-scheme: light;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  background: var(--ground-bottom);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(180deg, var(--ground-top) 0%, var(--ground-bottom) 100%);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.8;
+  line-break: strict;
+  overflow-wrap: anywhere;
+}
+
+.wrap {
+  width: 100%;
+  max-width: 760px;
+  margin-inline: auto;
+  padding-inline: 16px;
+}
+
+a {
+  color: var(--text);
+  text-decoration-line: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+a:hover { color: var(--heading); text-decoration-color: var(--heading); }
+a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+
+.skip {
+  position: absolute;
+  left: -9999px;
+  top: 8px;
+}
+.skip:focus {
+  left: 16px;
+  z-index: 10;
+  padding: 8px 12px;
+  background: var(--card);
+  border-radius: 8px;
+}
+
+/* ── 頭と足 ── */
+.site-head { padding-block: 20px 4px; }
+.brand {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 10px;
+  color: var(--heading);
+  text-decoration: none;
+}
+.brand-name { font-size: 1.25rem; font-weight: 800; letter-spacing: 0.02em; }
+.brand-sub { font-size: 0.8125rem; font-weight: 700; color: var(--note); letter-spacing: 0.06em; }
+
+main {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding-block: 12px 40px;
+}
+
+.site-foot {
+  padding-block: 8px 40px;
+  font-size: 0.875rem;
+  color: var(--note);
+}
+.foot-nav {
+  list-style: none;
+  margin: 0 0 8px;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+}
+.foot-nav a[aria-current="page"] { color: var(--heading); font-weight: 700; text-decoration: none; }
+.foot-mail { margin: 0; }
+
+.crumb {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 0.8125rem;
+  color: var(--note);
+}
+
+/* ── 見出し・カード ── */
+h1, h2, h3 {
+  margin: 0;
+  color: var(--heading);
+  line-height: 1.45;
+  text-wrap: balance;
+}
+.intro { display: flex; flex-direction: column; gap: 6px; padding-inline: 4px; }
+.page-title { font-size: 1.625rem; font-weight: 800; letter-spacing: 0.02em; }
+.lead { margin: 0; }
+
+.card {
+  background: var(--card);
+  border-radius: 16px;
+  box-shadow: 0 5px 0 var(--ledge);
+  padding: 22px 20px 24px;
+}
+.card > h2 { font-size: 1.125rem; font-weight: 800; margin-bottom: 10px; }
+.card > ul:not([class]) { margin: 0; padding-left: 1.3em; }
+.note { margin: 14px 0 0; font-size: 0.875rem; color: var(--note); }
+
+/* ── 文書（規約・ポリシー・表記）── */
+.doc h1 { font-size: 1.375rem; font-weight: 800; margin-bottom: 1em; }
+.doc h2 {
+  font-size: 1.0625rem;
+  font-weight: 800;
+  margin: 2em 0 0.6em;
+  padding-bottom: 0.35em;
+  border-bottom: 1px solid var(--rule);
+}
+.doc h3 { font-size: 1rem; font-weight: 700; margin: 1.4em 0 0.4em; }
+.doc p, .doc ol, .doc ul, .doc .tbl, .doc .kv { margin: 0 0 0.9em; }
+.doc ol, .doc ul { padding-left: 1.6em; }
+.doc li { margin-block: 0.25em; }
+.doc li ul { margin: 0.25em 0 0; }
+.doc li::marker { color: var(--note); }
+.doc .doc-end { text-align: right; color: var(--note); font-size: 0.875rem; margin-bottom: 0.2em; }
+.doc .doc-end + .doc-end { margin-top: 0; }
+
+table { border-collapse: collapse; width: 100%; font-size: 0.9375rem; line-height: 1.7; }
+.kv th, .kv td {
+  text-align: left;
+  vertical-align: top;
+  padding: 12px 10px;
+  border-bottom: 1px solid var(--rule);
+}
+.kv tbody th { width: 32%; color: var(--heading); font-weight: 700; }
+.kv thead th {
+  padding: 8px 10px;
+  font-size: 0.8125rem;
+  color: var(--note);
+  font-weight: 700;
+  border-bottom: 2px solid var(--ledge);
+}
+
+.tbl { overflow-x: auto; }
+.stack th {
+  text-align: left;
+  vertical-align: bottom;
+  padding: 8px 10px;
+  font-size: 0.8125rem;
+  color: var(--note);
+  font-weight: 700;
+  border-bottom: 2px solid var(--ledge);
+}
+.stack td { vertical-align: top; padding: 12px 10px; border-bottom: 1px solid var(--rule); }
+
+@media (max-width: 600px) {
+  .kv thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .kv tbody tr { display: block; padding: 12px 0; border-bottom: 1px solid var(--rule); }
+  .kv tbody tr:first-child { border-top: 1px solid var(--rule); }
+  .kv tbody th, .kv tbody td { display: block; width: auto; padding: 0; border: 0; }
+  .kv tbody th { margin-bottom: 2px; }
+
+  .stack thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .stack tr { display: block; padding: 10px 0; border-bottom: 1px solid var(--rule); }
+  .stack td { display: block; padding: 3px 0; border: 0; }
+  .stack td::before {
+    content: attr(data-label);
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--note);
+    letter-spacing: 0.04em;
+  }
+}
+
+/* ── サポート（よくある質問）── */
+.qa { padding-block: 14px; border-top: 1px solid var(--rule); }
+.qa:first-of-type { border-top: 0; padding-top: 2px; }
+.qa h3 { font-size: 1rem; font-weight: 700; margin-bottom: 4px; }
+.qa ul, .qa ol { margin: 0; padding-left: 1.3em; }
+.qa li { margin-block: 0.2em; }
+.qa p { margin: 0 0 0.4em; }
+
+.doc-links { list-style: none; margin: 0; padding: 0; }
+.doc-links a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 10px 4px;
+  color: var(--heading);
+  font-weight: 700;
+  text-decoration: none;
+  border-bottom: 1px solid var(--rule);
+}
+.doc-links li:last-child a { border-bottom: 0; }
+.doc-links a::after { content: "›"; color: var(--accent); font-size: 1.4rem; line-height: 1; }
+.doc-links a:hover { color: var(--text); }
+
+/* ── クレジット ── */
+.credits { list-style: none; margin: 0; padding: 0; }
+.credits li { padding-block: 14px; border-top: 1px solid var(--rule); }
+.credits li:first-child { border-top: 0; padding-top: 2px; }
+.credits h3 { font-size: 1rem; font-weight: 700; margin-bottom: 4px; }
+.credits h3 .sub { font-size: 0.875rem; font-weight: 600; color: var(--note); }
+.credits p { margin: 0 0 4px; font-size: 0.875rem; line-height: 1.7; }
+.lbl {
+  display: inline-block;
+  margin-right: 8px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--note);
+  letter-spacing: 0.04em;
+}
+
+@media (min-width: 640px) {
+  .card { padding: 30px 36px 34px; }
+  .page-title { font-size: 1.875rem; }
+}
