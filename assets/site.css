@@ -242,3 +242,16 @@ table { border-collapse: collapse; width: 100%; font-size: 0.9375rem; line-heigh
   .card { padding: 30px 36px 34px; }
   .page-title { font-size: 1.875rem; }
 }
+
+/* ── クレジットのライセンスの全文（【BU4-2】種類ごとに 1 回）── */
+.license { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--rule); }
+.license h3 { font-size: 0.9375rem; font-weight: 700; margin-bottom: 8px; }
+.license-text {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 0.75rem;
+  line-height: 1.6;
+  color: var(--note);
+}
